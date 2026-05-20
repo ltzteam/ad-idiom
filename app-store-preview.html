@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>成语词典 App Store 竖屏宣传图预览</title>
+  <style>
+    :root {
+      --canvas-w: 1320px;
+      --canvas-h: 2868px;
+      --render-scale: .5;
+      --render-w: calc(var(--canvas-w) * var(--render-scale));
+      --render-h: calc(var(--canvas-h) * var(--render-scale));
+      --ink: #241f1a;
+      --muted: #706860;
+      --paper: #fffdf8;
+      --warm: #f4eee5;
+      --brown: #6f3b34;
+      --blue: #3478f6;
+      --green: #4b9a43;
+      --gold: #9a551b;
+      --line: rgba(46, 32, 24, .12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      background: #111;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    body {
+      padding: 36px;
+    }
+
+    .preview-shell {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(680px, 1fr));
+      gap: 36px;
+      align-items: start;
+    }
+
+    .frame-wrap {
+      width: calc(var(--render-w) + 36px);
+      max-width: 100%;
+      overflow: auto;
+      padding: 18px;
+      border: 1px solid #343434;
+      border-radius: 10px;
+      background: #202020;
+    }
+
+    .frame-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      margin: 0 0 14px;
+      color: #ededed;
+      font-size: 17px;
+      line-height: 1.25;
+    }
+
+    .render-box {
+      width: var(--render-w);
+      height: var(--render-h);
+      overflow: hidden;
+    }
+
+    .artboard {
+      position: relative;
+      width: var(--canvas-w);
+      height: var(--canvas-h);
+      overflow: hidden;
+      isolation: isolate;
+      transform: scale(var(--render-scale));
+      transform-origin: left top;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.86), rgba(255,255,255,0) 34%),
+        radial-gradient(circle at 18% 18%, rgba(154, 85, 27, .13), transparent 31%),
+        radial-gradient(circle at 82% 78%, rgba(52, 120, 246, .12), transparent 34%),
+        linear-gradient(145deg, #fbf8f2 0%, #eee7dc 66%, #faf7f1 100%);
+    }
+
+    .artboard::after {
+      content: "成语";
+      position: absolute;
+      right: -72px;
+      bottom: 190px;
+      z-index: -1;
+      color: rgba(111, 59, 52, .052);
+      font-family: "Songti SC", "STSong", serif;
+      font-size: 380px;
+      font-weight: 900;
+      line-height: 1;
+      writing-mode: vertical-rl;
+      letter-spacing: 18px;
+    }
+
+    .hero {
+      position: absolute;
+      left: 84px;
+      right: 84px;
+      top: 112px;
+      z-index: 8;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 168px;
+      height: 58px;
+      padding: 0 26px;
+      border-radius: 8px;
+      background: var(--gold);
+      color: #fff;
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    h1 {
+      margin: 40px 0 24px;
+      color: #332920;
+      font-family: "Songti SC", "STSong", "PingFang SC", serif;
+      font-size: 88px;
+      font-weight: 650;
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      max-width: 900px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 34px;
+      line-height: 1.5;
+    }
+
+    .phone {
+      position: absolute;
+      margin: 0;
+      border: 18px solid #171717;
+      border-radius: 88px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 42px 96px rgba(49, 35, 25, .24), 0 0 0 1px rgba(255,255,255,.72) inset;
+    }
+
+    .phone img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .phone-main {
+      left: 282px;
+      top: 760px;
+      width: 720px;
+      height: 1557px;
+      z-index: 5;
+    }
+
+    .phone-left {
+      left: 70px;
+      top: 875px;
+      width: 520px;
+      height: 1125px;
+      border-radius: 70px;
+      transform: rotate(-7deg);
+      z-index: 3;
+    }
+
+    .phone-right {
+      right: 70px;
+      top: 875px;
+      width: 520px;
+      height: 1125px;
+      border-radius: 70px;
+      transform: rotate(7deg);
+      z-index: 3;
+    }
+
+    .phone-feature {
+      left: 230px;
+      top: 690px;
+      width: 824px;
+      height: 1782px;
+      z-index: 4;
+    }
+
+    .phone-feature.tilt {
+      left: 190px;
+      transform: rotate(-5deg);
+    }
+
+    .phone-small {
+      width: 470px;
+      height: 1017px;
+      border-radius: 64px;
+    }
+
+    .phone-small.a {
+      left: 70px;
+      top: 785px;
+      transform: rotate(-5deg);
+      z-index: 3;
+    }
+
+    .phone-small.b {
+      right: 70px;
+      top: 885px;
+      transform: rotate(5deg);
+      z-index: 2;
+    }
+
+    .callout {
+      position: absolute;
+      z-index: 9;
+      width: 350px;
+      padding: 24px 28px;
+      border: 1px solid rgba(111, 59, 52, .16);
+      border-radius: 8px;
+      background: rgba(255, 253, 248, .94);
+      box-shadow: 0 20px 55px rgba(65, 44, 28, .14);
+      backdrop-filter: blur(12px);
+    }
+
+    .callout strong {
+      display: block;
+      margin-bottom: 10px;
+      color: #332920;
+      font-size: 32px;
+      line-height: 1.1;
+    }
+
+    .callout span {
+      display: block;
+      color: var(--muted);
+      font-size: 24px;
+      line-height: 1.38;
+    }
+
+    .callout.left-top { left: 76px; top: 1038px; }
+    .callout.right-mid { right: 76px; top: 1280px; }
+    .callout.left-low { left: 76px; top: 1582px; }
+    .callout.right-low { right: 76px; top: 1850px; }
+
+    .feature-strip {
+      position: absolute;
+      left: 82px;
+      right: 82px;
+      bottom: 132px;
+      z-index: 7;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature {
+      min-height: 158px;
+      padding: 28px 24px;
+      border: 1px solid rgba(111, 59, 52, .14);
+      border-radius: 8px;
+      background: rgba(255, 253, 248, .86);
+      box-shadow: 0 18px 44px rgba(51, 35, 24, .09);
+    }
+
+    .feature strong {
+      display: block;
+      color: #332920;
+      font-size: 30px;
+      line-height: 1.12;
+    }
+
+    .feature span {
+      display: block;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 22px;
+      line-height: 1.3;
+    }
+
+    .share-card {
+      position: absolute;
+      right: 72px;
+      top: 586px;
+      z-index: 6;
+      width: 700px;
+      height: 1940px;
+      padding: 58px 66px 54px;
+      overflow: hidden;
+      border: 1px solid rgba(80, 48, 33, .1);
+      border-radius: 8px;
+      background: #fbf7ef;
+      box-shadow: 0 36px 88px rgba(51, 35, 24, .2);
+    }
+
+    .share-card h2 {
+      margin: 0;
+      color: #111;
+      font-size: 58px;
+      font-weight: 850;
+      line-height: 1.05;
+    }
+
+    .share-pinyin {
+      margin: 18px 0 26px;
+      color: var(--blue);
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .share-card section {
+      padding: 11px 0 7px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      height: 42px;
+      padding: 0 16px;
+      border-radius: 8px;
+      background: var(--brown);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .share-card p {
+      margin: 11px 0 0;
+      color: #352f2a;
+      font-size: 18px;
+      line-height: 1.55;
+      text-align: justify;
+    }
+
+    .share-card .story p {
+      text-indent: 2em;
+    }
+
+    .highlight {
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    .share-footer {
+      position: absolute;
+      left: 66px;
+      right: 66px;
+      bottom: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 28px;
+      border-top: 1px solid rgba(50, 34, 24, .22);
+      color: #8a8177;
+      font-size: 22px;
+    }
+
+    .brand {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: #5d9b65;
+      color: #fff;
+      font-size: 30px;
+      font-weight: 900;
+    }
+
+    .brand strong {
+      display: block;
+      color: #352f2a;
+      font-size: 22px;
+      line-height: 1.1;
+    }
+
+    .brand span:last-child {
+      display: block;
+      margin-top: 6px;
+      color: #8a8177;
+      font-size: 16px;
+      line-height: 1.1;
+    }
+
+    .qr {
+      width: 82px;
+      height: 82px;
+      border: 8px solid #fff;
+      border-radius: 6px;
+      outline: 1px solid #d8d0c5;
+      opacity: .16;
+      filter: grayscale(1);
+      background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 84'%3E%3Crect width='84' height='84' fill='white'/%3E%3Cg fill='%231f1b17'%3E%3Cpath d='M6 6h22v22H6zM10 10v14h14V10zM56 6h22v22H56zM60 10v14h14V10zM6 56h22v22H6zM10 60v14h14V60z'/%3E%3Cpath d='M36 6h6v6h-6zM48 6h4v10h-4zM34 18h10v4H34zM48 22h8v6h-8zM34 32h6v6h-6zM44 32h8v4h-8zM60 34h6v8h-6zM72 34h6v6h-6zM32 44h12v6H32zM48 42h6v12h-6zM58 48h10v4H58zM72 48h6v10h-6zM34 58h6v6h-6zM44 58h8v4h-8zM56 58h6v8h-6zM66 60h12v6H66zM34 70h10v8H34zM48 68h6v4h-6zM58 72h8v6h-8zM72 72h6v6h-6z'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat;
+      box-shadow: 0 6px 14px rgba(38, 27, 21, .08);
+    }
+
+    .share-source {
+      left: 70px;
+      top: 870px;
+      width: 500px;
+      height: 1081px;
+      border-radius: 64px;
+      transform: rotate(-5deg);
+      z-index: 4;
+    }
+
+    .toolbar {
+      position: absolute;
+      left: 136px;
+      right: 136px;
+      bottom: 152px;
+      z-index: 8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      padding: 22px 28px;
+      border: 1px solid rgba(80, 48, 33, .1);
+      border-radius: 999px;
+      background: rgba(255, 253, 248, .92);
+      box-shadow: 0 24px 70px rgba(38, 27, 21, .16);
+    }
+
+    .tool {
+      display: grid;
+      place-items: center;
+      height: 72px;
+      border-radius: 999px;
+      background: #f1e9dd;
+      color: var(--brown);
+      font-size: 29px;
+      font-weight: 800;
+    }
+
+    .tool.icon {
+      width: 72px;
+      border-radius: 50%;
+      font-size: 36px;
+    }
+
+    .tool.primary {
+      padding: 0 34px;
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .study-list {
+      position: absolute;
+      left: 88px;
+      right: 88px;
+      bottom: 126px;
+      z-index: 7;
+      display: grid;
+      gap: 18px;
+    }
+
+    .study-item {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 24px;
+      align-items: center;
+      padding: 26px 30px;
+      border: 1px solid rgba(111, 59, 52, .14);
+      border-radius: 8px;
+      background: rgba(255, 253, 248, .9);
+      box-shadow: 0 18px 44px rgba(51, 35, 24, .09);
+    }
+
+    .study-icon {
+      display: grid;
+      place-items: center;
+      width: 92px;
+      height: 92px;
+      border-radius: 22px;
+      background: #edf4ff;
+      color: var(--blue);
+      font-size: 42px;
+      font-weight: 900;
+    }
+
+    .study-item strong {
+      display: block;
+      color: #332920;
+      font-size: 32px;
+      line-height: 1.15;
+    }
+
+    .study-item span {
+      display: block;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 24px;
+      line-height: 1.32;
+    }
+
+    .quote {
+      position: absolute;
+      right: 78px;
+      top: 1210px;
+      z-index: 8;
+      width: 470px;
+      padding: 30px 32px;
+      border: 1px solid rgba(111,59,52,.16);
+      border-left: 14px solid var(--blue);
+      border-radius: 8px;
+      background: rgba(255,253,248,.94);
+      box-shadow: 0 18px 52px rgba(65,44,28,.14);
+      color: #463b33;
+      font-size: 31px;
+      font-weight: 760;
+      line-height: 1.35;
+    }
+  </style>
+</head>
+<body>
+  <main class="preview-shell">
+    <section class="frame-wrap">
+      <div class="frame-label">
+        <span>01 深度解析 / 实际 1320 × 2868</span>
+        <span>预览渲染 642 × 1389</span>
+      </div>
+      <div class="render-box">
+        <div class="artboard">
+          <div class="hero">
+            <span class="eyebrow">成语词典</span>
+            <h1>深度解析<br>每一条成语</h1>
+            <p>释义、拼音、例句、出处与辨析完整呈现，学习和写作查证都更顺手。</p>
+          </div>
+          <figure class="phone phone-left"><img src="resources/8.PNG" alt="步步登高详情页"></figure>
+          <figure class="phone phone-main"><img src="resources/7.PNG" alt="黄粱美梦详情页"></figure>
+          <figure class="phone phone-right"><img src="resources/9.PNG" alt="海市蜃楼详情页"></figure>
+          <div class="feature-strip">
+            <div class="feature"><strong>释义</strong><span>先懂关键词，再懂现代含义</span></div>
+            <div class="feature"><strong>拼音</strong><span>标准读音一眼确认</span></div>
+            <div class="feature"><strong>出处</strong><span>追溯典故与来源</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="frame-wrap">
+      <div class="frame-label">
+        <span>02 拼音释义 / 实际 1320 × 2868</span>
+        <span>预览渲染 642 × 1389</span>
+      </div>
+      <div class="render-box">
+        <div class="artboard">
+          <div class="hero">
+            <span class="eyebrow">标准拼音</span>
+            <h1>读音和意思<br>一眼确认</h1>
+            <p>每个成语配有清晰拼音标注，释义先解释关键词，再说明现代语境。</p>
+          </div>
+          <figure class="phone phone-feature"><img src="resources/1.PNG" alt="不敢越雷池一步详情页"></figure>
+          <div class="callout left-top"><strong>拼音</strong><span>bù gǎn yuè léi chí yī bù</span></div>
+          <div class="callout right-mid"><strong>释义</strong><span>解释关键词与现代含义，降低误解成本。</span></div>
+          <div class="quote">越：跨过。雷池：湖名。后比喻不敢超越一定范围。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="frame-wrap">
+      <div class="frame-label">
+        <span>03 例句用法 / 实际 1320 × 2868</span>
+        <span>预览渲染 642 × 1389</span>
+      </div>
+      <div class="render-box">
+        <div class="artboard">
+          <div class="hero">
+            <span class="eyebrow">例句用法</span>
+            <h1>不只知道意思<br>也知道怎么用</h1>
+            <p>例句高亮成语位置，搭配用法说明，帮助判断语气、感情色彩和适用场景。</p>
+          </div>
+          <figure class="phone phone-feature tilt"><img src="resources/9.PNG" alt="海市蜃楼详情页"></figure>
+          <div class="callout right-mid"><strong>例句</strong><span>在真实语境中理解成语，不再望文生义。</span></div>
+          <div class="callout left-low"><strong>辨析</strong><span>相近成语对比说明，区分细微差别。</span></div>
+          <div class="feature-strip">
+            <div class="feature"><strong>用法</strong><span>词性与适用场景</span></div>
+            <div class="feature"><strong>例句</strong><span>高亮成语位置</span></div>
+            <div class="feature"><strong>辨析</strong><span>减少误用混用</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="frame-wrap">
+      <div class="frame-label">
+        <span>04 出处故事 / 实际 1320 × 2868</span>
+        <span>预览渲染 642 × 1389</span>
+      </div>
+      <div class="render-box">
+        <div class="artboard">
+          <div class="hero">
+            <span class="eyebrow">出处与故事</span>
+            <h1>从来处读懂<br>成语背后的故事</h1>
+            <p>出处、成语故事、同义反义和英文解释有序呈现，把碎片化查询变成完整学习。</p>
+          </div>
+          <figure class="phone phone-feature"><img src="resources/2.PNG" alt="爱屋及乌详情页"></figure>
+          <div class="callout left-top"><strong>出处</strong><span>原典出处帮助理解成语源流。</span></div>
+          <div class="callout right-low"><strong>故事</strong><span>用背景故事串起历史语境。</span></div>
+          <div class="feature-strip">
+            <div class="feature"><strong>出处</strong><span>引用来源清晰</span></div>
+            <div class="feature"><strong>故事</strong><span>理解来龙去脉</span></div>
+            <div class="feature"><strong>拓展</strong><span>同义、反义、英文</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="frame-wrap">
+      <div class="frame-label">
+        <span>05 分享长图 / 实际 1320 × 2868</span>
+        <span>预览渲染 642 × 1389</span>
+      </div>
+      <div class="render-box">
+        <div class="artboard">
+          <div class="hero">
+            <span class="eyebrow">一键分享</span>
+            <h1>把成语知识<br>生成一张长图</h1>
+            <p>释义、拼音、例句与出处整理成清爽知识卡片，适合社交媒体和学习资料分享。</p>
+          </div>
+          <figure class="phone share-source"><img src="resources/7.PNG" alt="黄粱美梦详情页"></figure>
+          <article class="share-card" aria-label="黄粱美梦分享长图">
+            <h2>黄粱美梦</h2>
+            <div class="share-pinyin">huáng liáng měi mèng</div>
+            <section><p>黄粱：小米。煮一锅小米饭的时间，做了一场好梦。比喻虚幻的梦想。</p></section>
+            <section><span class="tag">用法</span><p>含贬义。多用于形容富贵荣华、骤得骤失方面。有时反指好梦；也比喻空想；或破灭了的美好希望。一般作主语、宾语、定语。</p></section>
+            <section><span class="tag">例句</span><p>他规划的家庭远景只不过是<span class="highlight">黄粱美梦</span>罢了。</p></section>
+            <section><span class="tag">辨析</span><p><span class="highlight">黄粱美梦</span>与“南柯一梦”，都可比喻虚幻的事情一场空。但黄粱美梦指有美好境遇的梦；“南柯一梦”泛指一场梦；并不特指好梦或恶梦。</p></section>
+            <section><span class="tag">出处</span><p>唐·沈既济《枕中记》记载：有个卢生在一个店里向一道士诉说自己的贫困；道士送给他一个枕头；他枕上去就睡着了；做梦享尽了荣华富贵。这时店主人煮上一锅小米饭；卢生一梦醒来；小米饭还未煮熟。</p></section>
+            <section class="story"><span class="tag">成语故事</span><p>青年卢生，旅途经过邯郸，住在一家客店里。道士吕翁也住在这家客店里，卢生同吕翁谈话之间，连连怨叹自己穷困的境况。吕翁便从行李中取出一个枕头来，对卢生说：“你枕着这个枕头睡，就可以获得荣华富贵。”</p><p>这时，店主人正在煮饭，离开饭时间尚早，卢生就枕着这个枕头，先睡一会。不想一攻下去立刻做起梦来。</p><p>在梦里，他娶了清河崔府里一位高贵而美丽的小姐，生活阔绰，十分体面。第二年，又考中“进士”，后来步步高升，做官一直做到“节度使”、“御史大夫”，还当了十年“宰相”。五个儿子，都和名门望族对了亲，而且也都做了大官：一共有十几个孙子，个个都聪明出众。真是子孙满堂，福禄齐全。</p><p>他一直活到八十多岁才寿终正寝。梦一结束，他也就醒来了。这时，他才发觉原来一场梦，店主人煮的粱黄饭还没有熟哩。卢生想想几十年荣华富贵，竟是短暂的一梦，很觉惊异。吕翁笑道：“人生就是这样！要想真正的享受荣华富贵，必须靠自己的双手去努力，去创造。”</p></section>
+            <section><span class="tag">同义</span><p>南柯一梦、白日做梦、黄粱一梦</p></section>
+            <section><span class="tag">反义</span><p>如梦方醒</p></section>
+            <section><span class="tag">正音</span><p>黄；不能读作“huǎng”。</p></section>
+            <section><span class="tag">辨形</span><p>粱；不能写作“梁”。</p></section>
+            <section><span class="tag">英文解释</span><p>fond dream</p></section>
+            <div class="share-footer">
+              <div class="brand"><span class="brand-mark">成</span><span><strong>成语词典</strong><span>每天学一点成语 · 扫码下载</span></span></div>
+              <i class="qr" aria-hidden="true"></i>
+            </div>
+          </article>
+          <div class="toolbar"><span class="tool icon">☆</span><span class="tool primary">生成长图</span><span class="tool icon">↗</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="frame-wrap">
+      <div class="frame-label">
+        <span>06 多种查法 / 实际 1320 × 2868</span>
+        <span>预览渲染 642 × 1389</span>
+      </div>
+      <div class="render-box">
+        <div class="artboard">
+          <div class="hero">
+            <span class="eyebrow">多种查法</span>
+            <h1>从查询到记忆<br>一路顺手</h1>
+            <p>按拼音、分类、简拼和探索路径进入成语详情页，快速找到想看的词条。</p>
+          </div>
+          <figure class="phone phone-small a"><img src="resources/3.PNG" alt="简拼搜索截图"></figure>
+          <figure class="phone phone-small b"><img src="resources/4.PNG" alt="成语分类截图"></figure>
+          <figure class="phone phone-main"><img src="resources/5.PNG" alt="成语探索截图"></figure>
+          <div class="study-list">
+            <div class="study-item"><div class="study-icon">查</div><div><strong>搜索与简拼检索</strong><span>覆盖日常查词，输入首字母也能快速定位。</span></div></div>
+            <div class="study-item"><div class="study-icon">类</div><div><strong>分类浏览</strong><span>按主题系统积累，适合备考、备课和写作。</span></div></div>
+            <div class="study-item"><div class="study-icon">享</div><div><strong>收藏与分享长图</strong><span>把重点成语留住，也能一键生成知识卡片。</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      if (!params.has("export")) return;
+      const index = Number(params.get("export") || "0");
+      const style = document.createElement("style");
+      style.textContent = `
+        :root { --render-scale: 1 !important; }
+        html, body {
+          width: var(--canvas-w) !important;
+          height: var(--canvas-h) !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          overflow: hidden !important;
+          background: transparent !important;
+        }
+        .preview-shell {
+          display: block !important;
+          width: var(--canvas-w) !important;
+          height: var(--canvas-h) !important;
+        }
+        .frame-wrap {
+          display: none !important;
+          width: var(--canvas-w) !important;
+          height: var(--canvas-h) !important;
+          max-width: none !important;
+          padding: 0 !important;
+          border: 0 !important;
+          border-radius: 0 !important;
+          overflow: hidden !important;
+          background: transparent !important;
+        }
+        .frame-wrap:nth-of-type(${index + 1}) {
+          display: block !important;
+        }
+        .frame-label {
+          display: none !important;
+        }
+        .render-box {
+          width: var(--canvas-w) !important;
+          height: var(--canvas-h) !important;
+          overflow: hidden !important;
+        }
+        .artboard {
+          transform: none !important;
+        }
+      `;
+      document.head.appendChild(style);
+    })();
+  </script>
+</body>
+</html>
